@@ -1,0 +1,37 @@
+# Forensic Platform — wrangler.toml
+# Cloudflare Workers + Pages configuration
+
+name = "forensic-platform"
+main = "src/api/worker.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "forensic-platform-db"
+database_id = "placeholder-replace-with-actual-id"
+
+# R2 Storage for documents
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "forensic-platform-documents"
+
+# KV for sessions and cache
+[[kv_namespaces]]
+binding = "KV"
+id = "placeholder-replace-with-actual-id"
+
+# Environment variables (secrets set via wrangler secret put)
+[vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = "https://forensic-platform.pages.dev"
+
+# Secrets (set via: wrangler secret put <name>)
+# JWT_SECRET - Session signing key
+# ENCRYPTION_KEY - AES-256-GCM key for API keys
+# TURNSTILE_SECRET - Cloudflare Turnstile CAPTCHA secret
+
+# AI Gateway
+[ai]
+binding = "AI"
